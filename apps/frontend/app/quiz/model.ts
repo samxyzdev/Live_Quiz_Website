@@ -1,4 +1,5 @@
 import type { EditorQuestion } from "@repo/zod";
+import { pharmacyQuestions } from "./pharmacy-unit-1";
 
 export type Question = EditorQuestion;
 export type Diagram = Question["diagram"];
@@ -22,97 +23,23 @@ export interface Round {
   host?: boolean;
 }
 
-export const starter: Question[] = [
-  {
-    text: "Which data structure follows First In, First Out?",
-    choices: ["Stack", "Queue", "Tree", "Graph"],
-    correct: 1,
-    diagram: "queue",
-  },
-  {
-    text: "Which operation adds an item to the top of a stack?",
-    choices: ["Push", "Pop", "Peek", "Dequeue"],
-    correct: 0,
-    diagram: "stack",
-  },
-  {
-    text: "What do we call a tree node with no children?",
-    choices: ["Parent", "Branch", "Leaf", "Edge"],
-    correct: 2,
-    diagram: "tree",
-  },
-  {
-    text: "What connects two vertices in a graph?",
-    choices: ["Index", "Root", "Key", "Edge"],
-    correct: 3,
-    diagram: "network",
-  },
-  {
-    text: "What is the first index in a JavaScript array?",
-    choices: ["−1", "0", "1", "2"],
-    correct: 1,
-    diagram: "array",
-  },
-  {
-    text: "Which search halves a sorted list at each step?",
-    choices: [
-      "Linear search",
-      "Depth-first search",
-      "Binary search",
-      "Breadth-first search",
-    ],
-    correct: 2,
-    diagram: "search",
-  },
-  {
-    text: "What does the pop operation remove from a stack?",
-    choices: [
-      "The top item",
-      "The oldest item",
-      "The smallest item",
-      "Every item",
-    ],
-    correct: 0,
-    diagram: "stack",
-  },
-  {
-    text: "How many children can a binary tree node have at most?",
-    choices: ["One", "Two", "Three", "Four"],
-    correct: 1,
-    diagram: "tree",
-  },
-  {
-    text: "Which operation removes the front item from a queue?",
-    choices: ["Push", "Peek", "Enqueue", "Dequeue"],
-    correct: 3,
-    diagram: "queue",
-  },
-  {
-    text: "Which structure is typically used for breadth-first search?",
-    choices: ["Stack", "Set", "Queue", "Heap"],
-    correct: 2,
-    diagram: "network",
-  },
-];
+export const starter: Question[] = pharmacyQuestions.map((question) => ({
+  ...question,
+  diagram: "custom",
+}));
 
 export const exampleRoom: Room = {
   code: "8F3K",
-  title: "DSA: Basic Concepts",
+  title: "Python for Pharmacy · Unit 1",
   seconds: 30,
   capacity: 50,
   questions: starter,
 };
 
-// The opening example is already in progress. Joining the same room starts at Q1.
+// The demo starts at the first question and waits for a selection to start the timer.
 export const exampleRound: Round = {
-  room: {
-    ...exampleRoom,
-    questions: [...starter.slice(1, 5), starter[0], ...starter.slice(5, 8)],
-  },
-  name: "You",
-  answers: [0, 2, 0, 1],
+  ...freshRound(exampleRoom, "You"),
   preview: true,
-  selection: 1,
 };
 
 export function freshRound(room: Room, name: string, host = false): Round {

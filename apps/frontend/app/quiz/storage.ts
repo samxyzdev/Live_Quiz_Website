@@ -28,7 +28,16 @@ export function saveRoom(room: Room) {
 
 export function getRound(): Round {
   const raw = sessionStorage.getItem(roundKey);
-  return raw ? JSON.parse(raw) : exampleRound;
+  if (!raw) return exampleRound;
+  const round: Round = JSON.parse(raw);
+  // A previous demo's answers belong to its own question set.
+  if (
+    round.room.code === exampleRoom.code &&
+    round.room.title !== exampleRoom.title
+  ) {
+    return exampleRound;
+  }
+  return round;
 }
 
 export function saveRound(round: Round) {

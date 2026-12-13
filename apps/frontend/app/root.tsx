@@ -41,6 +41,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+export function HydrateFallback() {
+  return (
+    <main className="center-page">
+      <span className="loading" role="status">
+        Loading quiz…
+      </span>
+    </main>
+  );
+}
+
 export default function App() {
   return (
     <FeedbackProvider>

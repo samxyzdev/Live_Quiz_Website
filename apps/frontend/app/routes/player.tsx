@@ -30,8 +30,6 @@ import {
 import { useLiveRoom } from "~/live/use-live-room";
 import type { Diagram } from "~/quiz/model";
 
-export const HydrateFallback = LoadingRoom;
-
 export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   const roomId = params.roomId;
   try {

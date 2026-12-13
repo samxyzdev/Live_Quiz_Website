@@ -1,6 +1,8 @@
 # Live Quiz frontend
 
-## Run a classroom session
+For one-command startup with PostgreSQL, use the [Docker Compose setup](../../README.md#start-with-docker-compose) from the repository root.
+
+## Run a classroom session without Docker
 
 Install dependencies with `bun install --frozen-lockfile` at the repository root and complete the [backend setup](../backend/README.md). Start these two commands in separate terminals from the root.
 

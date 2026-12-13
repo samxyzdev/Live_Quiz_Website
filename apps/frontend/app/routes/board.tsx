@@ -14,15 +14,8 @@ import {
   message,
   type LiveRoom,
 } from "~/live/api";
-import {
-  Connection,
-  LoadingRoom,
-  RoomError,
-  Standings,
-} from "~/live/standings";
+import { Connection, RoomError, Standings } from "~/live/standings";
 import { useLiveRoom } from "~/live/use-live-room";
-
-export const HydrateFallback = LoadingRoom;
 
 export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   try {
@@ -37,7 +30,7 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
 }
 
 function Invite({ room }: { room: LiveRoom }) {
-  const url = joinLink(room.id);
+  const url = joinLink(room.id, room.lanIp);
   const [expanded, setExpanded] = useState(false);
   const [copy, setCopy] = useState("Copy join link");
   if (isLoopback(url)) {
@@ -46,8 +39,8 @@ function Invite({ room }: { room: LiveRoom }) {
         <h2>Room code</h2>
         <strong className="invite-code">{room.code}</strong>
         <p className="board-warning" role="status">
-          No network address found. Connect to Wi-Fi and restart the frontend to
-          generate a QR code for phones.
+          Open the dashboard using this computer’s Wi-Fi address to generate a
+          QR code for phones.
         </p>
       </section>
     );

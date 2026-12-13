@@ -1,7 +1,6 @@
 import type { Config } from "@react-router/dev/config";
 
 export default {
-  // Config options...
-  // Server-side render by default, to enable SPA mode set this to `false`
-  ssr: true,
+  // The classroom container serves the client routes from Express.
+  ssr: process.env.QUIZ_STATIC_BUILD !== "1",
 } satisfies Config;

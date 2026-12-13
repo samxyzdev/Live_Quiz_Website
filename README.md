@@ -1,3 +1,44 @@
+# Live Quiz
+
+## Start with Docker Compose
+
+Start Docker Desktop, then run this command from the repository root.
+
+```sh
+docker compose up -d --build
+```
+
+Open [Create a quiz](http://localhost:5173/create). The default quiz contains 30 Python for Pharmacy questions. Select **Create live room** to show the QR code on the smartboard.
+
+- Compose generates the database password and cookie signing key on first use. The `init` service exits successfully after preparing them.
+- The `db` service runs PostgreSQL 17 on the internal network. The `app` service waits for PostgreSQL and applies pending Drizzle migrations before listening.
+- Express serves the compiled React Router app, API and WebSocket on one port. No local Bun, Node or PostgreSQL process is required.
+- Docker uses its own database and host cookie. Existing quizzes from a separate development database stay there. Normal stops and restarts preserve the Docker database and signing key in named volumes.
+
+### Joining from phones
+
+Keep the computer and phones on the same trusted network. The classroom setup uses HTTP. On the host, open the computer's LAN address followed by `:5173/create` in a browser, for example `http://192.168.1.25:5173/create`. The QR code uses that address. Use the same browser and hostname to access saved quizzes.
+
+To open the board on localhost and generate QR links for phones, set `QUIZ_LAN_IP` in the root `.env` to the computer's current Wi-Fi or Ethernet IPv4 address. Update it if the address changes and run `docker compose up -d`. Docker bridge addresses are internal to Docker.
+
+If port 5173 is busy, stop the local frontend or set `QUIZ_PORT=8080` in the root `.env` and run `docker compose up -d`. The QR code retains the browser's port.
+
+### Common commands
+
+| Task | Command |
+| --- | --- |
+| Start again | `docker compose up -d` |
+| Rebuild after code changes | `docker compose up -d --build` |
+| Check readiness | `docker compose ps` |
+| Watch startup or migration logs | `docker compose logs -f app db` |
+| Stop and keep data | `docker compose down` |
+
+Avoid `docker compose down -v` unless you intend to erase the database and signing keys.
+
+For development without Docker, see the [frontend](apps/frontend/README.md) and [backend](apps/backend/README.md) setup guides.
+
+---
+
 # Turborepo starter
 
 This Turborepo starter is maintained by the Turborepo core team.

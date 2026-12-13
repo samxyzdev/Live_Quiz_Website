@@ -42,6 +42,7 @@ export type LiveRoom = Pick<
   title: string;
   questionCount: number;
   isHost: boolean;
+  lanIp?: string;
 };
 
 export function join(input: JoinRoomInput) {
@@ -68,14 +69,13 @@ export function guestLabel(id: string) {
   return "Player " + id.slice(0, 6).toUpperCase();
 }
 
-export function joinLink(roomId: string) {
+export function joinLink(roomId: string, lanIp?: string) {
   const url = new URL(
     "/play/" + roomId,
     import.meta.env.VITE_PUBLIC_ORIGIN || location.origin,
   );
-  if (import.meta.env.QUIZ_LAN_IP && isLoopback(url)) {
-    url.hostname = import.meta.env.QUIZ_LAN_IP;
-  }
+  const address = lanIp || import.meta.env.QUIZ_LAN_IP;
+  if (address && isLoopback(url)) url.hostname = address;
   return url;
 }
 

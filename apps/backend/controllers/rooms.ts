@@ -1,3 +1,4 @@
+import { isIPv4 } from "node:net";
 import { roomHub } from "websocket";
 import type { Request, Response } from "express";
 import { CreateRoomRequestSchema, JoinRoomSchema } from "@repo/zod";
@@ -21,7 +22,13 @@ export async function join(req: Request, res: Response) {
 
 export async function details(req: Request, res: Response) {
   const { roomId, viewer } = roomContext(req);
-  success(res, await lobby(roomId, viewer));
+  const room = await lobby(roomId, viewer);
+  const lanIp = process.env.QUIZ_LAN_IP;
+  if (room.isHost && lanIp && isIPv4(lanIp)) {
+    success(res, { ...room, lanIp });
+    return;
+  }
+  success(res, room);
 }
 
 export function transition(action: RoomAction) {

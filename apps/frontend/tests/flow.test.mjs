@@ -64,16 +64,18 @@ async function openQuiz(t) {
   };
 }
 
-test("the in-progress example can be submitted, then restarted without sample answers", async (t) => {
+test("the pharmacy demo starts at question one and ignores duplicate submissions", async (t) => {
   const { go, round, render } = await openQuiz(t);
-  assert.match(render(), /First In, First Out/);
-  assert.equal(round().selection, 1);
-  assert.equal(await go("/?index", { index: 4, choice: 1 }), "/quiz");
-  assert.equal(round().answers.length, 5);
-  assert.ok(render().includes(round().room.questions[5].text));
+  assert.match(render(), /automation in a pharmacy/);
+  assert.equal(round().room.questions.length, 30);
+  assert.deepEqual(round().answers, []);
   assert.equal(round().selection, undefined);
-  assert.equal(await go("/quiz", { index: 4, choice: 3 }), "/quiz");
-  assert.equal(round().answers.length, 5, "ignore a duplicate submission");
+  assert.equal(await go("/?index", { index: 0, choice: 2 }), "/quiz");
+  assert.deepEqual(round().answers, [2]);
+  assert.ok(render().includes(round().room.questions[1].text));
+  assert.equal(round().selection, undefined);
+  assert.equal(await go("/quiz", { index: 0, choice: 3 }), "/quiz");
+  assert.deepEqual(round().answers, [2]);
   assert.equal(await go("/lobby", { intent: "restart" }), "/quiz");
   assert.deepEqual(round().answers, []);
   assert.equal(round().selection, undefined);
@@ -95,10 +97,17 @@ test("each answer opens the next question until the final results and review", a
   assert.match(render(), /Room not found/);
   assert.equal(await go("/join", { code: "8f3k", name: "Player" }), "/lobby");
   const questions = round().room.questions;
-  assert.equal(questions.length, 10);
+  assert.equal(questions.length, 30);
+  assert.equal(new Set(questions.map((q) => q.text)).size, 30);
+  // The four classroom quiz answers on slide 38.
+  const answer = (i) => questions[i].choices[questions[i].correct];
+  assert.equal(answer(10), "float");
+  assert.equal(answer(13), "The integer 25");
+  assert.equal(answer(23), "MED");
+  assert.equal(answer(12), "str");
   assert.equal(await go("/lobby", { intent: "continue" }), "/quiz");
   for (const [i, q] of questions.entries()) {
-    assert.ok(render().includes(q.text));
+    assert.ok(render().includes(renderToStaticMarkup(q.text)));
     assert.equal(round().selection, undefined);
     assert.ok(round().deadline > Date.now());
     const path = await go("/quiz", { index: i, choice: q.correct });
@@ -107,9 +116,9 @@ test("each answer opens the next question until the final results and review", a
   }
   assert.equal(round().deadline, undefined);
   await go("/results");
-  assert.match(render(), /10,000 pts/);
+  assert.match(render(), /30,000 pts/);
   await go("/review");
-  assert.match(render(), /10 of 10 correct/);
+  assert.match(render(), /30 of 30 correct/);
 });
 
 test("a timeout advances once with a fresh timer and standings stay optional", async (t) => {
@@ -177,16 +186,20 @@ test("custom rooms keep questions, enforce deadlines and accept a new local play
   assert.equal(round().room.title, "Numbers");
 });
 
-test("a live quiz opens a host board and the QR URL joins without a name", async (t) => {
-  const { go, render } = await openQuiz(t);
+test("the default pharmacy quiz opens a live board and the QR URL joins without a name", async (t) => {
+  const { go, render, round } = await openQuiz(t);
+  const { title, questions } = round().room;
+  await go("/create");
+  assert.match(render(), /Python for Pharmacy · Unit 1/);
+  assert.ok(render().includes(renderToStaticMarkup(JSON.stringify(questions))));
   const quizId = crypto.randomUUID();
   const id = crypto.randomUUID();
   const participantId = crypto.randomUUID();
   const room = {
     id,
     code: "2V6T",
-    title: "Numbers",
-    questionCount: 1,
+    title,
+    questionCount: 30,
     maxPlayers: 10,
     secondsPerQuestion: 30,
   };
@@ -219,20 +232,22 @@ test("a live quiz opens a host board and the QR URL joins without a name", async
     capacity: room.maxPlayers,
     seconds: room.secondsPerQuestion,
   };
-  const questions = JSON.stringify([
-    {
-      text: "2 + 2?",
-      choices: ["1", "2", "3", "4"],
-      correct: 3,
-      diagram: "custom",
-    },
-  ]);
   assert.equal(
-    await go("/create", { ...settings, title: room.title, questions }),
+    await go("/create", {
+      ...settings,
+      title,
+      questions: JSON.stringify(questions),
+    }),
     "/board/" + id,
   );
   assert.match(render(), /Scan to join the quiz/);
-  assert.equal(posts[0][1].questions[0].correctIndex, 3);
+  assert.deepEqual(
+    posts[0][1].questions,
+    questions.map(({ correct, ...question }) => ({
+      ...question,
+      correctIndex: correct,
+    })),
+  );
   assert.equal(posts[1][1].quizId, quizId);
   posts.length = 0;
   assert.equal(await go("/create", { ...settings, quizId }), "/board/" + id);

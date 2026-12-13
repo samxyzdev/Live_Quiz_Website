@@ -1,4 +1,5 @@
 import type { Server } from "node:http";
+import { extname, resolve } from "node:path";
 import { roomHub } from "websocket";
 import { socketViewer } from "./middleware/session";
 import { accessibleRoom } from "./services/rooms";
@@ -61,6 +62,19 @@ app
   .all(methodNotAllowed);
 app.use("/api/v1/quizzes", quizzesRouter);
 app.use("/api/v1/rooms", roomsRouter);
+
+// A single origin lets QR deep links, signed HTTP cookies and WebSocket
+// upgrades work on the same port without a separate proxy in Docker.
+if (process.env.QUIZ_STATIC_DIR) {
+  const root = resolve(process.env.QUIZ_STATIC_DIR);
+  app.use(express.static(root, { index: false }));
+  app.get("/{*path}", (req, res, next) => {
+    if (req.path.startsWith("/api/") || extname(req.path) || !req.accepts("html")) {
+      return next();
+    }
+    res.sendFile("index.html", { root });
+  });
+}
 
 app.use((_req, res) => {
   res.status(404).json({ success: false, code: "not_found", message: "Route not found" });

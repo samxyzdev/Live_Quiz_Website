@@ -1,0 +1,63 @@
+services:
+  # Generate random credentials once. Reusing them preserves signed sessions.
+  init:
+    image: postgres:17-alpine
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        for name in postgres cookie; do
+          file="/keys/$$name"
+          if [ ! -s "$$file" ]; then
+            key=$$(head -c 64 /dev/urandom | sha256sum | cut -c1-64)
+            test "$${#key}" -eq 64
+            printf '%s' "$$key" > "$$file.tmp"
+            chmod 0444 "$$file.tmp"
+            mv "$$file.tmp" "$$file"
+          fi
+        done
+    volumes:
+      - keys:/keys
+    network_mode: none
+
+  db:
+    image: postgres:17-alpine
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: live_quiz
+      POSTGRES_USER: quiz
+      POSTGRES_PASSWORD_FILE: /keys/postgres
+    volumes:
+      - data:/var/lib/postgresql/data
+      - keys:/keys:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "quiz", "-d", "live_quiz"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      QUIZ_HOST_COOKIE: quiz_docker_host
+      QUIZ_LAN_IP: "${QUIZ_LAN_IP:-}"
+    volumes:
+      - keys:/keys:ro
+    ports:
+      - "${QUIZ_PORT:-5173}:3000"
+    healthcheck:
+      test: ["CMD", "bun", "-e", "if (!(await fetch('http://127.0.0.1:3000/api/v1/health')).ok) process.exit(1)"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  data:
+  keys:

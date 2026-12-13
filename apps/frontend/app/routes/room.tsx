@@ -7,16 +7,6 @@ export function clientLoader() {
   return getRound();
 }
 
-export function HydrateFallback() {
-  return (
-    <main className="center-page">
-      <span className="loading" role="status">
-        Loading quiz…
-      </span>
-    </main>
-  );
-}
-
 export function useRound() {
   return useOutletContext<Round>();
 }

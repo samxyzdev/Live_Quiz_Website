@@ -4,7 +4,8 @@ import { QuizRoomSchema } from "@repo/zod";
 import { ApiError } from "../utilities/http";
 
 const lifetime = 7 * 24 * 60 * 60 * 1000;
-const hostKey = "quiz_host";
+// Local development and Compose can share a hostname but use different databases.
+const hostKey = process.env.QUIZ_HOST_COOKIE || "quiz_host";
 const playerKey = (roomId: string) => "quiz_player_" + roomId;
 
 // cookie-parser verifies the value. Include the name in that value as well so
