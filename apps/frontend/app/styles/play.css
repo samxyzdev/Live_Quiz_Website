@@ -1,0 +1,305 @@
+.progress-button {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 44px;
+}
+.track {
+  display: block;
+  width: 100%;
+  height: calc(var(--u) * 1.12);
+  background: #e8e8ee;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.track > span {
+  background: linear-gradient(180deg, #24c948, #36d458);
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  transition: width 0.4s ease-out;
+}
+.play-area {
+  --question-scale: clamp(10px, min(1vw, 1.6svh), 14.48px);
+  display: flex;
+  position: relative;
+  align-items: center;
+  flex-direction: column;
+  padding: clamp(30px, 5.9svh, 64px) 24px clamp(20px, 4.45svh, 50px);
+}
+.timer {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  right: 2.7vw;
+  top: clamp(22px, 4svh, 44px);
+  height: calc(4.44 * var(--u));
+  gap: calc(0.95 * var(--u));
+  padding-inline: calc(1.7 * var(--u));
+  font-size: calc(1.9 * var(--u));
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  color: #20162e;
+  border: calc(var(--u) * 0.19) solid #c28aff;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f7f2ff, #ecddff);
+  box-shadow: inset 0 -2px 0 #ad6df425;
+}
+.timer svg {
+  color: #2f1b54;
+  width: 1.13em;
+  height: auto;
+  stroke-width: 2;
+}
+.timer.urgent {
+  color: #c11b40;
+  background: #fff0f3;
+  border-color: #ff9ab1;
+}
+.timer.urgent svg {
+  color: inherit;
+}
+.question-art {
+  width: min(calc(35.9 * var(--u)), 54vw);
+  overflow: visible;
+}
+.tray {
+  filter: drop-shadow(0 14px 16px #6c34ad24);
+}
+.prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(1.2 * var(--u));
+  gap: calc(2 * var(--u));
+  max-width: min(100%, calc(75 * var(--question-scale)));
+}
+.prompt h1 {
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  font-size: calc(2.61 * var(--question-scale));
+  font-weight: 760;
+  line-height: 1.2;
+  letter-spacing: -0.021em;
+  min-width: 0;
+}
+.prompt h1::before {
+  content: "";
+  width: 2px;
+  background: #c4bfd5;
+  height: 1.18em;
+  flex-shrink: 0;
+}
+.prompt .book {
+  width: calc(5.6 * var(--u));
+  height: auto;
+}
+.answer-form {
+  margin-top: clamp(32px, 5.45svh, 59px);
+  display: grid;
+  width: min(100%, calc(63.3 * var(--question-scale)));
+  gap: clamp(34px, 6.7svh, 73px);
+}
+.choices {
+  display: grid;
+  gap: clamp(13px, 1.8svh, 20px);
+  min-width: 0;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: white;
+  min-height: clamp(62px, 8.52svh, 92px);
+  border-radius: calc(1.34 * var(--u));
+  border: 2px solid #d3d3e1;
+  padding: 0.45em calc(2.76 * var(--u));
+  font-size: calc(2.23 * var(--question-scale));
+  letter-spacing: -0.015em;
+  font-weight: 730;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  box-shadow: 0 7px 14px -5px #3326531c;
+  transition:
+    background-color 0.14s,
+    box-shadow 0.14s,
+    border-color 0.14s,
+    transform 0.14s;
+  cursor: pointer;
+}
+.choice input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+.choice:has(:focus-visible) {
+  outline: 3px solid #a883e6;
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .choice:hover {
+    border-color: #b594ed;
+    background: #fbf9ff;
+  }
+}
+.choice:active {
+  transform: scale(0.993);
+}
+.choice:has(:checked) {
+  color: #5920be;
+  border-color: #8238fc;
+  background: linear-gradient(175deg, #f1e6ff, #e5d2fb);
+  box-shadow:
+    0 7px 15px -3px #7f39da32,
+    inset 0 1px 1px #ffffffaa;
+}
+.answer-form .submit {
+  width: 57%;
+  justify-self: center;
+  font-size: calc(2.45 * var(--question-scale));
+  min-height: clamp(60px, 8.1svh, 88px);
+  letter-spacing: -0.02em;
+}
+@media (min-width: 1100px) and (min-height: 1120px) {
+  .play-area {
+    padding-top: 9svh;
+  }
+}
+@media (max-width: 900px) {
+  .prompt h1 {
+    font-size: clamp(21px, 3.15vw, 27px);
+  }
+  .answer-form {
+    width: min(90%, 674px);
+  }
+}
+@media (max-height: 690px) and (min-width: 701px) {
+  .play-area {
+    padding-block: 20px;
+  }
+  .question-art {
+    width: 282px;
+  }
+  .prompt .book {
+    width: 45px;
+  }
+  .prompt h1 {
+    font-size: 23px;
+  }
+  .answer-form {
+    margin-top: 23px;
+    gap: 26px;
+  }
+  .choice {
+    min-height: 54px;
+    font-size: 20px;
+  }
+  .answer-form .submit {
+    min-height: 52px;
+    font-size: 22px;
+  }
+}
+@media (max-width: 700px) {
+  .topbar.playing {
+    row-gap: 6px;
+  }
+  .progress-button {
+    height: 38px;
+  }
+  .track {
+    height: 9px;
+  }
+  .play-area {
+    padding: clamp(50px, 8svh, 80px) 6vw 30px;
+  }
+  .timer {
+    right: 5vw;
+    top: 14px;
+    height: 35px;
+    font-size: 16px;
+    gap: 7px;
+    padding-inline: 13px;
+  }
+  .question-art {
+    width: min(79vw, 358px);
+  }
+  .prompt {
+    margin-top: clamp(16px, 3svh, 29px);
+    gap: 13px;
+    align-self: center;
+  }
+  .prompt h1 {
+    gap: 13px;
+    font-size: clamp(20px, 5.3vw, 26px);
+    line-height: 1.25;
+  }
+  .prompt h1::before {
+    height: 1.85em;
+  }
+  .prompt .book {
+    width: clamp(40px, 10.5vw, 52px);
+  }
+  .answer-form {
+    width: 100%;
+    gap: clamp(26px, 5svh, 50px);
+    margin-top: clamp(24px, 4svh, 42px);
+  }
+  .choice {
+    font-size: clamp(19px, 4.8vw, 22px);
+    padding: 12px 20px;
+    min-height: clamp(55px, 7.55svh, 70px);
+    border-radius: 15px;
+  }
+  .choices {
+    gap: clamp(11px, 1.75svh, 16px);
+  }
+  .answer-form .submit {
+    width: 78%;
+    min-height: clamp(54px, 7.5svh, 68px);
+    font-size: 22px;
+  }
+}
+@media (max-width: 700px) and (max-height: 735px) {
+  .play-area {
+    padding: 46px 5vw 20px;
+  }
+  .timer {
+    top: 10px;
+    height: 31px;
+  }
+  .question-art {
+    width: 62vw;
+    max-width: 260px;
+  }
+  .prompt {
+    margin-top: 14px;
+    gap: 10px;
+  }
+  .prompt h1 {
+    font-size: 19px;
+    gap: 10px;
+  }
+  .prompt .book {
+    width: 35px;
+  }
+  .answer-form {
+    gap: 21px;
+    margin-top: 19px;
+  }
+  .choices {
+    gap: 10px;
+  }
+  .choice {
+    min-height: 50px;
+    font-size: 18px;
+    padding: 10px 18px;
+  }
+  .answer-form .submit {
+    font-size: 20px;
+    min-height: 50px;
+  }
+}

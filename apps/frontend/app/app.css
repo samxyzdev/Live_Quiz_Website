@@ -1,0 +1,469 @@
+@import "tailwindcss";
+@import "./styles/play.css";
+@import "./styles/rooms.css";
+@import "./styles/live.css";
+
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/GeistVF.woff") format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: Geist, ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #191827;
+  --muted: #696779;
+  --purple: #6a32cf;
+  --line: #e5e4ed;
+  --bar: clamp(66px, 8.3svh, 90px);
+  --u: clamp(10px, min(1vw, 1.33333svh), 14.48px);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  min-height: 100svh;
+  font-weight: 570;
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  width: min(19vw, 275px);
+  aspect-ratio: 273/269;
+  background: url("/corner.svg") no-repeat center/contain;
+  z-index: -1;
+}
+body::before {
+  top: var(--bar);
+  left: 0;
+}
+body::after {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+  width: min(24vw, 350px);
+}
+
+button,
+a,
+input[type="radio"],
+input[type="checkbox"] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button,
+a {
+  transition:
+    color 0.15s,
+    background-color 0.15s,
+    transform 0.15s,
+    box-shadow 0.15s,
+    filter 0.15s;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #8b53ec;
+  outline-offset: 4px;
+}
+svg,
+.book {
+  flex-shrink: 0;
+}
+h1,
+h2,
+strong,
+b {
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(30px, 3.5vw, 44px);
+  line-height: 1.17;
+  letter-spacing: -0.033em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+}
+.primary,
+.secondary,
+.text-link,
+.icon-button,
+.copy-code,
+.edit-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  line-height: 1.25;
+  text-align: center;
+  font-weight: 710;
+}
+.primary,
+.secondary {
+  min-height: 52px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 18px;
+}
+.primary {
+  background: linear-gradient(172deg, #a36aee 0%, #8650df 46%, #6837c8 100%);
+  color: white;
+  box-shadow:
+    inset 0 1px 2px #c6a6fb66,
+    0 8px 15px -4px #8f5de34a;
+}
+.secondary {
+  background: #f7f2ff;
+  color: var(--purple);
+  border: 1.5px solid #d6c5fa;
+}
+.text-link,
+.edit-link {
+  color: var(--purple);
+  padding: 8px 0;
+  font-size: 16px;
+}
+.icon-button {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+@media (hover: hover) {
+  .primary:not(:disabled):hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+  }
+  .secondary:not(:disabled):hover,
+  .icon-button:hover,
+  .chip:hover,
+  .copy-code:hover {
+    background-color: #f0e8ff;
+    color: var(--purple);
+  }
+  .text-link:hover,
+  .edit-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+.primary:not(:disabled):active,
+.secondary:not(:disabled):active,
+.icon-button:active {
+  transform: scale(0.97);
+}
+button[aria-pressed="false"] svg {
+  color: #8e8b9b;
+}
+
+/* Room status and audio controls */
+.topbar {
+  height: var(--bar);
+  padding: 0 clamp(18px, 2.6vw, 44px);
+  display: flex;
+  gap: calc(2.2 * var(--u));
+  align-items: center;
+  border-bottom: 2px solid #ebeaf1;
+  background: white;
+  box-shadow: 0 6px 20px #42277205;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(20px, 2.1vw, 29px);
+  font-weight: 780;
+  letter-spacing: -0.04em;
+  margin-right: auto;
+}
+.brand .book {
+  width: 1.5em;
+}
+.topbar .icon-button {
+  width: calc(3.25 * var(--u));
+  height: calc(3.25 * var(--u));
+  min-width: 36px;
+  min-height: 36px;
+}
+.topbar .icon-button svg {
+  width: calc(2.3 * var(--u));
+  height: auto;
+}
+.topbar .back svg {
+  width: calc(2.1 * var(--u));
+  stroke-width: 2.8;
+}
+.room-info,
+.controls,
+.live,
+.chip {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.room-info,
+.controls {
+  gap: calc(1.65 * var(--u));
+}
+.chip,
+.live {
+  gap: calc(0.67 * var(--u));
+  font-weight: 730;
+  padding: 0 calc(1.28 * var(--u));
+  height: calc(3.2 * var(--u));
+  line-height: 1;
+  font-size: calc(1.56 * var(--u));
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.chip {
+  background-color: #f3f3f6;
+  border: 2px solid #e7e6ee;
+}
+.chip svg {
+  width: 1.24em;
+  height: auto;
+}
+.live {
+  background-color: #ffe4e9;
+  color: #e61a49;
+  letter-spacing: 0.02em;
+  position: relative;
+  margin-right: calc(1.9 * var(--u));
+}
+.live span {
+  width: 0.56em;
+  height: 0.56em;
+  border-radius: 100%;
+  background: linear-gradient(#ef1949, #fc456b);
+  box-shadow: 0 0 0 2px #ffffff7d;
+}
+.controls {
+  gap: calc(2.75 * var(--u));
+}
+.controls button,
+.room-info + .controls {
+  position: relative;
+}
+.live::after,
+.controls button + button::before,
+.room-info + .controls::before {
+  position: absolute;
+  content: "";
+  width: 2px;
+  height: calc(2.9 * var(--u));
+  background: #e5e5ee;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.live::after {
+  right: calc(-1.8 * var(--u));
+}
+.controls button + button::before {
+  left: calc(-1.38 * var(--u));
+}
+.room-info + .controls::before {
+  left: calc(-1.1 * var(--u));
+}
+.controls button:last-child svg {
+  width: calc(2.55 * var(--u));
+  stroke-width: 1.9;
+}
+
+/* Native modal dialogs keep keyboard focus within the open panel. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  margin: auto;
+  width: min(92vw, 520px);
+  max-height: 88svh;
+  border: 0;
+  padding: 0;
+  border-radius: 26px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 22px 80px #1e123333;
+}
+dialog::backdrop {
+  background: #21173d55;
+  backdrop-filter: blur(5px);
+}
+.dialog-body {
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+  font-weight: 650;
+  text-align: left;
+}
+.dialog-body > div:first-child {
+  margin: -5px -6px 0 0;
+}
+.dialog-body p {
+  color: var(--muted);
+  font-weight: 540;
+}
+.dialog-body .primary {
+  font-size: 17px;
+}
+.roster {
+  max-height: 48svh;
+  overflow: auto;
+  display: grid;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.copy-code {
+  font-size: 19px;
+  color: var(--purple);
+  background: #f7f2ff;
+  padding: 10px 14px;
+  border-radius: 14px;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.copy-code span:first-child {
+  letter-spacing: 0.07em;
+}
+.loading {
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    padding: 0 16px;
+    gap: 14px;
+  }
+  .topbar .icon-button {
+    width: 36px;
+  }
+  .room-info {
+    gap: 12px;
+  }
+  .live {
+    margin-right: 12px;
+  }
+  .live::after {
+    right: -13px;
+  }
+  .controls {
+    gap: 12px;
+  }
+  .controls button + button::before {
+    left: -7px;
+  }
+  .room-info + .controls::before {
+    left: -8px;
+  }
+  .brand {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --bar: 64px;
+  }
+  body:has(.topbar .room-info) {
+    --bar: 104px;
+  }
+  body::before {
+    width: 32vw;
+  }
+  body::after {
+    width: 42vw;
+  }
+  .topbar {
+    padding: 6px 16px;
+    column-gap: 8px;
+  }
+  .topbar:has(.room-info) {
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 4px;
+  }
+  .topbar .icon-button {
+    width: 38px;
+    height: 40px;
+  }
+  .topbar .back {
+    margin-left: -9px;
+  }
+  .controls {
+    gap: 8px;
+    margin-left: auto;
+  }
+  .topbar .controls::before {
+    display: none;
+  }
+  .controls button + button::before {
+    left: -5px;
+    height: 22px;
+  }
+  .room-info {
+    order: 4;
+    justify-content: center;
+    width: 100%;
+    gap: 12px;
+  }
+  .chip,
+  .live {
+    font-size: 15px;
+    height: 32px;
+    padding: 0 12px;
+  }
+  .chip {
+    border-width: 1px;
+  }
+  .dialog-body {
+    padding: 18px;
+    gap: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .topbar {
+    padding-inline: 10px;
+  }
+  .chip,
+  .live {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+  .room-info {
+    gap: 8px;
+  }
+  .live {
+    margin-right: 8px;
+  }
+  .live::after {
+    right: -9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

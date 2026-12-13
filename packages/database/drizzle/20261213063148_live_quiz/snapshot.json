@@ -1,0 +1,1294 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f47b97a2-48e8-44a1-b8e8-105415bf96ee",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "room_status"
+      ],
+      "writes": [
+        "s|enum|public.room_status",
+        "n|enum|public.room_status",
+        "e|enum|public.room_status",
+        "n|type|public.room_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "participant_answers"
+      ],
+      "writes": [
+        "s|tbl|public.participant_answers",
+        "n|tbl|public.participant_answers",
+        "e|tbl|public.participant_answers",
+        "n|rel|public.participant_answers",
+        "n|type|public.participant_answers",
+        "n|rel|public.participant_answers_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "quiz_questions"
+      ],
+      "writes": [
+        "s|tbl|public.quiz_questions",
+        "n|tbl|public.quiz_questions",
+        "e|tbl|public.quiz_questions",
+        "n|rel|public.quiz_questions",
+        "n|type|public.quiz_questions",
+        "n|rel|public.quiz_questions_pkey",
+        "n|rel|public.question_order",
+        "n|rel|public.question_in_quiz"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "quiz_rooms"
+      ],
+      "writes": [
+        "s|tbl|public.quiz_rooms",
+        "n|tbl|public.quiz_rooms",
+        "e|tbl|public.quiz_rooms",
+        "n|rel|public.quiz_rooms",
+        "n|type|public.quiz_rooms",
+        "n|rel|public.quiz_rooms_pkey",
+        "n|rel|public.room_quiz"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.room_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "quizzes"
+      ],
+      "writes": [
+        "s|tbl|public.quizzes",
+        "n|tbl|public.quizzes",
+        "e|tbl|public.quizzes",
+        "n|rel|public.quizzes",
+        "n|type|public.quizzes",
+        "n|rel|public.quizzes_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "room_participants"
+      ],
+      "writes": [
+        "s|tbl|public.room_participants",
+        "n|tbl|public.room_participants",
+        "e|tbl|public.room_participants",
+        "n|rel|public.room_participants",
+        "n|type|public.room_participants",
+        "n|rel|public.room_participants_pkey",
+        "n|rel|public.participant_in_quiz"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "participant_answers",
+        "answers_by_question"
+      ],
+      "writes": [
+        "s|idx|public.answers_by_question",
+        "n|idx|public.answers_by_question",
+        "e|idx|public.answers_by_question",
+        "n|rel|public.answers_by_question"
+      ],
+      "reads": [
+        "n|tbl|public.participant_answers",
+        "n|sch|public",
+        "n|col|public.participant_answers.question_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "participant_answers",
+        "one_open_question_per_player"
+      ],
+      "writes": [
+        "s|idx|public.one_open_question_per_player",
+        "n|idx|public.one_open_question_per_player",
+        "e|idx|public.one_open_question_per_player",
+        "n|rel|public.one_open_question_per_player"
+      ],
+      "reads": [
+        "n|tbl|public.participant_answers",
+        "n|sch|public",
+        "n|col|public.participant_answers.participant_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "quiz_rooms",
+        "rooms_by_quiz"
+      ],
+      "writes": [
+        "s|idx|public.rooms_by_quiz",
+        "n|idx|public.rooms_by_quiz",
+        "e|idx|public.rooms_by_quiz",
+        "n|rel|public.rooms_by_quiz"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_rooms",
+        "n|sch|public",
+        "n|col|public.quiz_rooms.quiz_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "quiz_rooms",
+        "active_room_code"
+      ],
+      "writes": [
+        "s|idx|public.active_room_code",
+        "n|idx|public.active_room_code",
+        "e|idx|public.active_room_code",
+        "n|rel|public.active_room_code"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_rooms",
+        "n|sch|public",
+        "n|col|public.quiz_rooms.code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "quizzes",
+        "quizzes_by_host"
+      ],
+      "writes": [
+        "s|idx|public.quizzes_by_host",
+        "n|idx|public.quizzes_by_host",
+        "e|idx|public.quizzes_by_host",
+        "n|rel|public.quizzes_by_host"
+      ],
+      "reads": [
+        "n|tbl|public.quizzes",
+        "n|sch|public",
+        "n|col|public.quizzes.host_id",
+        "n|col|public.quizzes.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "room_participants",
+        "participants_by_room"
+      ],
+      "writes": [
+        "s|idx|public.participants_by_room",
+        "n|idx|public.participants_by_room",
+        "e|idx|public.participants_by_room",
+        "n|rel|public.participants_by_room"
+      ],
+      "reads": [
+        "n|tbl|public.room_participants",
+        "n|sch|public",
+        "n|col|public.room_participants.room_id",
+        "n|col|public.room_participants.joined_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "participant_answers"
+      ],
+      "writes": [
+        "s|fk|public.participant_answers.answer_participant_quiz",
+        "n|fk|public.participant_answers.answer_participant_quiz",
+        "e|fk|public.participant_answers.answer_participant_quiz",
+        "n|con|public.participant_answers.answer_participant_quiz"
+      ],
+      "reads": [
+        "n|tbl|public.participant_answers",
+        "n|sch|public",
+        "n|tbl|public.room_participants",
+        "n|sch|public",
+        "n|col|public.participant_answers.quiz_id",
+        "n|col|public.participant_answers.participant_id",
+        "n|col|public.room_participants.quiz_id",
+        "n|col|public.room_participants.id",
+        "e|uniqueness|public.room_participants.id.quiz_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "participant_answers"
+      ],
+      "writes": [
+        "s|fk|public.participant_answers.answer_question_quiz",
+        "n|fk|public.participant_answers.answer_question_quiz",
+        "e|fk|public.participant_answers.answer_question_quiz",
+        "n|con|public.participant_answers.answer_question_quiz"
+      ],
+      "reads": [
+        "n|tbl|public.participant_answers",
+        "n|sch|public",
+        "n|tbl|public.quiz_questions",
+        "n|sch|public",
+        "n|col|public.participant_answers.quiz_id",
+        "n|col|public.participant_answers.question_id",
+        "n|col|public.quiz_questions.quiz_id",
+        "n|col|public.quiz_questions.id",
+        "e|uniqueness|public.quiz_questions.id.quiz_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "quiz_questions"
+      ],
+      "writes": [
+        "s|fk|public.quiz_questions.quiz_questions_quiz_id_quizzes_id_fkey",
+        "n|fk|public.quiz_questions.quiz_questions_quiz_id_quizzes_id_fkey",
+        "e|fk|public.quiz_questions.quiz_questions_quiz_id_quizzes_id_fkey",
+        "n|con|public.quiz_questions.quiz_questions_quiz_id_quizzes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_questions",
+        "n|sch|public",
+        "n|tbl|public.quizzes",
+        "n|sch|public",
+        "n|col|public.quiz_questions.quiz_id",
+        "n|col|public.quizzes.id",
+        "e|uniqueness|public.quizzes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "quiz_rooms"
+      ],
+      "writes": [
+        "s|fk|public.quiz_rooms.quiz_rooms_quiz_id_quizzes_id_fkey",
+        "n|fk|public.quiz_rooms.quiz_rooms_quiz_id_quizzes_id_fkey",
+        "e|fk|public.quiz_rooms.quiz_rooms_quiz_id_quizzes_id_fkey",
+        "n|con|public.quiz_rooms.quiz_rooms_quiz_id_quizzes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.quiz_rooms",
+        "n|sch|public",
+        "n|tbl|public.quizzes",
+        "n|sch|public",
+        "n|col|public.quiz_rooms.quiz_id",
+        "n|col|public.quizzes.id",
+        "e|uniqueness|public.quizzes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "room_participants"
+      ],
+      "writes": [
+        "s|fk|public.room_participants.participant_room_quiz",
+        "n|fk|public.room_participants.participant_room_quiz",
+        "e|fk|public.room_participants.participant_room_quiz",
+        "n|con|public.room_participants.participant_room_quiz"
+      ],
+      "reads": [
+        "n|tbl|public.room_participants",
+        "n|sch|public",
+        "n|tbl|public.quiz_rooms",
+        "n|sch|public",
+        "n|col|public.room_participants.room_id",
+        "n|col|public.room_participants.quiz_id",
+        "n|col|public.quiz_rooms.id",
+        "n|col|public.quiz_rooms.quiz_id",
+        "e|uniqueness|public.quiz_rooms.id.quiz_id"
+      ]
+    },
+    {
+      "statementType": "create_view",
+      "statementTarget": [
+        "view",
+        "public",
+        "quiz_leaderboard"
+      ],
+      "writes": [
+        "s|view|public.quiz_leaderboard",
+        "n|view|public.quiz_leaderboard",
+        "e|view|public.quiz_leaderboard",
+        "n|rel|public.quiz_leaderboard",
+        "n|type|public.quiz_leaderboard"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "participant_answers",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "quiz_questions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "quiz_rooms",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "quizzes",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "room_participants",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "room_status",
+      "values": [
+        "waiting",
+        "live",
+        "finished",
+        "cancelled"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "participant_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "quiz_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "question_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "started_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "deadline_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "selected_index",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "completed_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "quiz_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "position",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "text",
+      "type": "varchar(200)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "diagram",
+      "type": "varchar(32)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'custom'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "choices",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "correct_index",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "quiz_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "code",
+      "type": "varchar(4)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "status",
+      "type": "room_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'waiting'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "seconds_per_question",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "30",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "max_players",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "50",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "started_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "ended_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quizzes",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quizzes",
+      "name": "host_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quizzes",
+      "name": "title",
+      "type": "varchar(80)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "quizzes",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "room_participants",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "room_participants",
+      "name": "room_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "room_participants",
+      "name": "quiz_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "room_participants",
+      "name": "display_name",
+      "type": "varchar(28)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "room_participants",
+      "name": "joined_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "room_participants",
+      "name": "finished_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "answers_by_question",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "question_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "one_open_question_per_player",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "participant_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"completed_at\" is null",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "rooms_by_quiz",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "quiz_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "active_room_code",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "code",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"status\" in ('waiting', 'live')",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "quizzes",
+      "name": "quizzes_by_host",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "host_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "room_participants",
+      "name": "participants_by_room",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "room_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "joined_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "answer_participant_quiz",
+      "nameExplicit": true,
+      "columns": [
+        "quiz_id",
+        "participant_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "room_participants",
+      "columnsTo": [
+        "quiz_id",
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "answer_question_quiz",
+      "nameExplicit": true,
+      "columns": [
+        "quiz_id",
+        "question_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "quiz_questions",
+      "columnsTo": [
+        "quiz_id",
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "quiz_questions_quiz_id_quizzes_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "quiz_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "quizzes",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "quiz_rooms_quiz_id_quizzes_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "quiz_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "quizzes",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "room_participants",
+      "name": "participant_room_quiz",
+      "nameExplicit": true,
+      "columns": [
+        "room_id",
+        "quiz_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "quiz_rooms",
+      "columnsTo": [
+        "id",
+        "quiz_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "participant_answers_pkey",
+      "columns": [
+        "participant_id",
+        "question_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "quiz_questions_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "quiz_rooms_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "quizzes",
+      "name": "quizzes_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "room_participants",
+      "name": "room_participants_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "question_order",
+      "nameExplicit": true,
+      "columns": [
+        "quiz_id",
+        "position"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "question_in_quiz",
+      "nameExplicit": true,
+      "columns": [
+        "quiz_id",
+        "id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "room_quiz",
+      "nameExplicit": true,
+      "columns": [
+        "id",
+        "quiz_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "room_participants",
+      "name": "participant_in_quiz",
+      "nameExplicit": true,
+      "columns": [
+        "quiz_id",
+        "id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "answer_deadline_order",
+      "value": "\"deadline_at\" > \"started_at\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "selected_index_range",
+      "value": "\"selected_index\" between 0 and 3",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "participant_answers",
+      "name": "answer_state",
+      "value": "\n      (\"completed_at\" is null and \"selected_index\" is null)\n      or (\"completed_at\" is not null and \"selected_index\" is not null\n        and \"completed_at\" >= \"started_at\" and \"completed_at\" < \"deadline_at\")\n      or (\"completed_at\" is not null and \"selected_index\" is null\n        and \"completed_at\" >= \"deadline_at\")\n    ",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "question_position_range",
+      "value": "\"position\" between 1 and 30",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "question_not_blank",
+      "value": "btrim(\"text\") <> ''",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "four_choices",
+      "value": "\n      cardinality(\"choices\") = 4 and array_ndims(\"choices\") = 1\n      and array_lower(\"choices\", 1) = 1\n      and coalesce(btrim(\"choices\"[1]), '') <> ''\n      and coalesce(btrim(\"choices\"[2]), '') <> ''\n      and coalesce(btrim(\"choices\"[3]), '') <> ''\n      and coalesce(btrim(\"choices\"[4]), '') <> ''\n    ",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_questions",
+      "name": "correct_index_range",
+      "value": "\"correct_index\" between 0 and 3",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "room_code_format",
+      "value": "\"code\" ~ '^[A-Z0-9]{4}$'",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "room_timer_positive",
+      "value": "\"seconds_per_question\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "room_player_limit",
+      "value": "\"max_players\" between 1 and 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "room_lifecycle",
+      "value": "\n      (\"status\" = 'waiting' and \"started_at\" is null and \"ended_at\" is null)\n      or (\"status\" = 'live' and \"started_at\" is not null and \"ended_at\" is null)\n      or (\"status\" = 'finished' and \"started_at\" is not null and \"ended_at\" is not null)\n      or (\"status\" = 'cancelled' and \"ended_at\" is not null)\n    ",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "quiz_rooms",
+      "name": "room_time_order",
+      "value": "\n      (\"started_at\" is null or \"started_at\" >= \"created_at\")\n      and (\"ended_at\" is null or \"ended_at\" >= coalesce(\"started_at\", \"created_at\"))\n    ",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "quizzes",
+      "name": "quiz_title_not_blank",
+      "value": "btrim(\"title\") <> ''",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "room_participants",
+      "name": "participant_time_order",
+      "value": "\"finished_at\" >= \"joined_at\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "name": "quiz_leaderboard",
+      "definition": "\n  select totals.*, correct_count * 1000 as score,\n    (rank() over (partition by room_id order by correct_count desc))::integer as rank\n  from (\n    select p.room_id, p.id as participant_id, p.display_name,\n      count(a.completed_at)::integer as completed_count,\n      (count(*) filter (where a.selected_index = q.correct_index))::integer as correct_count\n    from \"room_participants\" p\n    left join \"participant_answers\" a on a.participant_id = p.id\n    left join \"quiz_questions\" q on q.id = a.question_id\n    group by p.id\n  ) totals\n",
+      "with": null,
+      "withNoData": null,
+      "using": null,
+      "tablespace": null,
+      "materialized": false,
+      "entityType": "views"
+    }
+  ]
+}
