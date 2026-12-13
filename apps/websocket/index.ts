@@ -15,8 +15,7 @@ type Room = {
 };
 
 function reject(socket: Duplex, status: string) {
-  if (!socket.destroyed)
-    socket.end("HTTP/1.1 " + status + "\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
+  if (!socket.destroyed) socket.end("HTTP/1.1 " + status + "\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
 }
 
 export class RoomHub {
@@ -24,7 +23,6 @@ export class RoomHub {
   static getInstance() {
     return RoomHub.instance;
   }
-
   private readonly rooms = new Map<string, Room>();
   private readonly pendingPong = new WeakSet<WebSocket>();
   private options?: Options;

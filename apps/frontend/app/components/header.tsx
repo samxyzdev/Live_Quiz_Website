@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Form, Link } from "react-router";
 import { type Round, standings } from "~/quiz/model";
 import { FeedbackControls } from "./feedback";
-import { Icon, Book } from "./icons";
+import { Brand } from "./brand";
+import { Icon } from "./icons";
 import { Dialog, CopyCode } from "./dialog";
 import { Avatar } from "./illustrations";
 
@@ -46,10 +47,7 @@ export function Header({ back, round, playing, finished, lobby }: HeaderProps) {
             </span>
           </button>
         ) : (
-          <Link to="/join" className="brand">
-            <Book />
-            Live Quiz
-          </Link>
+          <Brand />
         )}
         {round && players && (
           <div className="room-info">
@@ -92,7 +90,7 @@ export function Header({ back, round, playing, finished, lobby }: HeaderProps) {
               </div>
               <p className="text-sm">
                 {round.preview
-                  ? "This example starts on question 5 with four sample answers. Restart for a fresh attempt."
+                  ? "This demo uses simulated classmates. The timer starts when you select an answer."
                   : "This room runs in your browser with simulated classmates."}
               </p>
               <Form action="/lobby" method="post">

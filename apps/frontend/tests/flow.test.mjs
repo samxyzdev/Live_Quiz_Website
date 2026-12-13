@@ -64,13 +64,43 @@ async function openQuiz(t) {
   };
 }
 
+function checkBrand(markup) {
+  const icon = routes.root.module.links().find(({ rel }) => rel === "icon");
+  assert.ok(icon?.href);
+  assert.notEqual(icon.href, "/quiz.svg");
+  assert.ok(markup.includes('src="' + icon.href + '"'));
+  assert.match(markup, /aria-label="Live Quiz home"/);
+}
+
+test("home offers hosting and joining without loading or resuming a quiz", async (t) => {
+  const { go, render, round } = await openQuiz(t);
+  const home = render();
+  checkBrand(home);
+  assert.equal(round(), undefined);
+  assert.match(home, /href="\/create"/);
+  assert.match(home, /href="\/join"/);
+  assert.match(home, /Try demo/);
+  assert.doesNotMatch(home, /role="timer"|automation in a pharmacy|Submit/);
+
+  assert.equal(await go("/join", { intent: "demo" }), "/lobby");
+  assert.equal(round().room.code, "8F3K");
+  await go("/lobby", { intent: "continue" });
+  await go("/quiz", { index: 0, choice: 2 });
+  await go("/");
+  assert.equal(round(), undefined);
+  assert.doesNotMatch(render(), /role="timer"|Submit/);
+  await go("/quiz");
+  assert.deepEqual(round().answers, [2]);
+});
+
 test("the pharmacy demo starts at question one and ignores duplicate submissions", async (t) => {
   const { go, round, render } = await openQuiz(t);
+  await go("/quiz");
   assert.match(render(), /automation in a pharmacy/);
   assert.equal(round().room.questions.length, 30);
   assert.deepEqual(round().answers, []);
   assert.equal(round().selection, undefined);
-  assert.equal(await go("/?index", { index: 0, choice: 2 }), "/quiz");
+  assert.equal(await go("/quiz", { index: 0, choice: 2 }), "/quiz");
   assert.deepEqual(round().answers, [2]);
   assert.ok(render().includes(round().room.questions[1].text));
   assert.equal(round().selection, undefined);
@@ -188,6 +218,7 @@ test("custom rooms keep questions, enforce deadlines and accept a new local play
 
 test("the default pharmacy quiz opens a live board and the QR URL joins without a name", async (t) => {
   const { go, render, round } = await openQuiz(t);
+  await go("/quiz");
   const { title, questions } = round().room;
   await go("/create");
   assert.match(render(), /Python for Pharmacy · Unit 1/);
@@ -240,6 +271,7 @@ test("the default pharmacy quiz opens a live board and the QR URL joins without 
     }),
     "/board/" + id,
   );
+  checkBrand(render());
   assert.match(render(), /Scan to join the quiz/);
   assert.deepEqual(
     posts[0][1].questions,

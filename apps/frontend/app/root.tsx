@@ -8,11 +8,12 @@ import {
   Link,
 } from "react-router";
 import type { Route } from "./+types/root";
+import quizLogo from "./assets/live-quiz.svg?no-inline";
 import { FeedbackProvider } from "./components/feedback";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
-  { rel: "icon", href: "/quiz.svg", type: "image/svg+xml" },
+  { rel: "icon", href: quizLogo, type: "image/svg+xml", sizes: "any" },
   {
     rel: "preload",
     as: "font",
@@ -45,7 +46,7 @@ export function HydrateFallback() {
   return (
     <main className="center-page">
       <span className="loading" role="status">
-        Loading quiz…
+        Loading Live Quiz…
       </span>
     </main>
   );

@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router";
 import { QRCodeSVG } from "qrcode.react";
 import type { LiveSnapshot } from "@repo/zod";
 import type { Route } from "./+types/board";
-import { Book, Icon } from "~/components/icons";
+import { Brand } from "~/components/brand";
+import { Icon } from "~/components/icons";
 import { Dialog } from "~/components/dialog";
 import { Scene } from "~/components/illustrations";
 import {
@@ -133,10 +134,7 @@ function Dashboard({
     <>
       <title>{room.title + " · Smartboard"}</title>
       <header className="topbar board-bar">
-        <Link to="/create" className="brand">
-          <Book />
-          Live Quiz
-        </Link>
+        <Brand />
         <Connection status={status} connected={connected} />
         {active && (
           <button

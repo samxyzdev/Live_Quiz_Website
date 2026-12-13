@@ -36,7 +36,7 @@ Use the dev server only on a trusted local network. For deployment, serve the bu
 | `/board/:roomId`                                                     | Host controls, QR code, live player count and standings                   |
 | `/play/:roomId`                                                      | Anonymous lobby, timed questions, final scores and review                 |
 | `/join`                                                              | Join by code or open the sample room                                      |
-| `/`                                                                  | Playable example or local attempt                                         |
+| `/`                                                                  | Landing page with Create a quiz, Join a quiz and Try demo                 |
 | `/lobby`, `/quiz`, `/leaderboard`, `/waiting`, `/results`, `/review` | Local preview and demo screens                                            |
 
 ## Offline preview and checks

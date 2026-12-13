@@ -9,7 +9,7 @@ import {
   type QuizQuestion,
 } from "@repo/zod";
 import type { Route } from "./+types/player";
-import { Book, Icon } from "~/components/icons";
+import { Icon, QuizLogo } from "~/components/icons";
 import { QuestionArt, Scene } from "~/components/illustrations";
 import { useFeedback } from "~/components/feedback";
 import {
@@ -118,7 +118,7 @@ function Question({
       <Countdown deadline={deadline} expire={expire} />
       <QuestionArt diagram={question.diagram as Diagram} />
       <div className="prompt">
-        <Book />
+        <QuizLogo />
         <h1 id="prompt">{question.text}</h1>
       </div>
       <form
@@ -303,7 +303,7 @@ function PlayerRoom({
     <>
       <title>{room.title + " · Live Quiz"}</title>
       <header className="topbar player-bar">
-        <Book />
+        <QuizLogo />
         <div className="guest-id">
           <b>{label}</b>
           <span>

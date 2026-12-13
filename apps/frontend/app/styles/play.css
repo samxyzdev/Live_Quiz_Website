@@ -91,7 +91,7 @@
   height: 1.18em;
   flex-shrink: 0;
 }
-.prompt .book {
+.prompt .quiz-logo {
   width: calc(5.6 * var(--u));
   height: auto;
 }
@@ -184,7 +184,7 @@
   .question-art {
     width: 282px;
   }
-  .prompt .book {
+  .prompt .quiz-logo {
     width: 45px;
   }
   .prompt h1 {
@@ -240,7 +240,7 @@
   .prompt h1::before {
     height: 1.85em;
   }
-  .prompt .book {
+  .prompt .quiz-logo {
     width: clamp(40px, 10.5vw, 52px);
   }
   .answer-form {
@@ -283,7 +283,7 @@
     font-size: 19px;
     gap: 10px;
   }
-  .prompt .book {
+  .prompt .quiz-logo {
     width: 35px;
   }
   .answer-form {

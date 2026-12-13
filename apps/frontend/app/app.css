@@ -81,7 +81,7 @@ button:disabled {
   outline-offset: 4px;
 }
 svg,
-.book {
+.quiz-logo {
   flex-shrink: 0;
 }
 h1,
@@ -190,12 +190,15 @@ button[aria-pressed="false"] svg {
   align-items: center;
   gap: 10px;
   font-size: clamp(20px, 2.1vw, 29px);
-  font-weight: 780;
-  letter-spacing: -0.04em;
+  font-weight: 860;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
   margin-right: auto;
 }
-.brand .book {
-  width: 1.5em;
+.brand .quiz-logo {
+  width: 1.54em;
+  height: auto;
 }
 .topbar .icon-button {
   width: calc(3.25 * var(--u));
@@ -373,9 +376,6 @@ dialog::backdrop {
   }
   .room-info + .controls::before {
     left: -8px;
-  }
-  .brand {
-    white-space: nowrap;
   }
 }
 @media (max-width: 700px) {

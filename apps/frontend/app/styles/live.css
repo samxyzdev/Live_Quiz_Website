@@ -252,7 +252,7 @@ body:has(.expanded-qr) dialog {
   color: var(--muted);
   font-size: 0.68em;
 }
-.player-bar .book {
+.player-bar .quiz-logo {
   width: 40px;
 }
 .guest-id {
@@ -353,7 +353,7 @@ body:has(.expanded-qr) dialog {
     font-size: 0;
     gap: 0;
   }
-  .board-bar .brand .book {
+  .board-bar .brand .quiz-logo {
     width: 30px;
   }
   .board-bar .cancel-room {
@@ -407,12 +407,12 @@ body:has(.expanded-qr) dialog {
     padding-block: 8px;
   }
   .board-bar .brand {
-    display: none;
+    margin-right: 0;
   }
   .board-bar .cancel-room {
     margin-left: auto;
   }
-  .player-bar .book {
+  .player-bar .quiz-logo {
     width: 28px;
   }
   .guest-id {

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g stroke="#1d1927" stroke-width="1.7" stroke-linejoin="round">
+    <path fill="#925afa" d="M22.4 8.4 L26.2 3 Q28 -0.4 30.6 2.4 L35.5 6.7 L41.5 4 Q44.7 2 45.6 5.7 L47.7 11.9 L54.2 12.5 Q58 12.4 56.9 16 L55.6 22.4 L61 26.2 Q64.4 28 61.6 30.6 L57.3 35.5 L60 41.5 Q62 44.7 58.3 45.6 L52.1 47.7 L51.5 54.2 Q51.6 58 48 56.9 L41.6 55.6 L37.8 61 Q36 64.4 33.4 61.6 L28.5 57.3 L22.5 60 Q19.3 62 18.4 58.3 L16.3 52.1 L9.8 51.5 Q6 51.6 7.1 48 L8.4 41.6 L3 37.8 Q-0.4 36 2.4 33.4 L6.7 28.5 L4 22.5 Q2 19.3 5.7 18.4 L11.9 16.3 L12.5 9.8 Q12.4 6 16 7.1 L22.4 8.4Z"/>
+    <g transform="rotate(-7 32 32)">
+      <g fill="#fff">
+        <ellipse cx="25" cy="26.8" rx="6.7" ry="9"/>
+        <ellipse cx="38.6" cy="26.8" rx="6.7" ry="9"/>
+      </g>
+      <g fill="#1d1927" stroke="none">
+        <ellipse cx="23.3" cy="26.2" rx="3.4" ry="5.3"/>
+        <ellipse cx="36.9" cy="26.2" rx="3.4" ry="5.3"/>
+      </g>
+      <path fill="#1d1927" d="M20 38.3Q31.7 41.3 43.7 38.3C41.3 52.3 23 52.3 20 38.3Z"/>
+      <path fill="#ff96a8" stroke="none" d="M25.3 45.1Q30.2 40.2 37.4 45.7Q30.8 49.5 25.3 45.1Z"/>
+      <path stroke="#ffabc9" stroke-width="2.5" stroke-linecap="round" d="M15 35.3h2m29 0h2"/>
+    </g>
+  </g>
+</svg>

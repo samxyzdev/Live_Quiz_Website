@@ -1,3 +1,5 @@
+import quizLogo from "~/assets/live-quiz.svg?no-inline";
+
 const icons = {
   back: <path d="m16.5 3-9 9 9 9" />,
   arrow: <path d="M3 12h18m-7-7 7 7-7 7" />,
@@ -77,6 +79,8 @@ export function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
   );
 }
 
-export function Book() {
-  return <img className="book" width="56" height="56" src="/quiz.svg" alt="" />;
+export function QuizLogo() {
+  return (
+    <img className="quiz-logo" width="56" height="56" src={quizLogo} alt="" />
+  );
 }

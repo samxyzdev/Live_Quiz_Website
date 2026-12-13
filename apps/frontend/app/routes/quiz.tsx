@@ -9,7 +9,7 @@ import {
 import type { Route } from "./+types/quiz";
 import { useRound } from "./room";
 import { Header } from "~/components/header";
-import { Icon, Book } from "~/components/icons";
+import { Icon, QuizLogo } from "~/components/icons";
 import { QuestionArt } from "~/components/illustrations";
 import { useFeedback } from "~/components/feedback";
 import { addAnswer, type Round } from "~/quiz/model";
@@ -109,7 +109,7 @@ function Question({ round }: { round: Round }) {
         <Countdown deadline={deadline} round={round} />
         <QuestionArt diagram={question.diagram} />
         <div className="prompt">
-          <Book />
+          <QuizLogo />
           <h1 id="prompt">{question.text}</h1>
         </div>
         <Form method="post" replace className="answer-form">
